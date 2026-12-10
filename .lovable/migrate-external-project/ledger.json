@@ -1,0 +1,111 @@
+{
+  "source": "github",
+  "repository": "https://github.com/dropthunder982-cell/commandcenter.git",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "React/Vite security command-center UI with /command-center/login, /command-center, and /command-center/vault; API-backed panels are in the client.",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Recreate the security workspace in TanStack Start and preserve the source paths where implemented."
+    },
+    {
+      "capability": "schema",
+      "source": "No schema or migrations in the checkout; the README identifies a separate Laravel API.",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Create Cloud tables for security events, role assignments, and IP review records with explicit grants and row-level access rules."
+    },
+    {
+      "capability": "records",
+      "source": "No application record export is included; the Laravel-backed records are external to this repository.",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "After the preview, request sanitized CSV or JSON exports of the existing security records."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "The source login calls Laravel email/password/TOTP endpoints and stores a bearer token in localStorage; no user export is included.",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Use Cloud Auth and keep identity migration pending until the source user export is provided; passwords and sessions do not migrate."
+    },
+    {
+      "capability": "authorization",
+      "source": "The source client trusts a local sec_admin value for UI gating; server authorization lives in the absent Laravel backend.",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Use server-verified Cloud identity, a protected role table, and owner-scoped policies; never trust browser-stored role flags."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Only a Markdown design brief was attached; no document or evidence-file bytes were supplied.",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Keep the evidence-file vault unavailable until source file bytes and a retention policy are supplied."
+    },
+    {
+      "capability": "external_providers",
+      "source": "A separate Laravel API is referenced through the public VITE_API_BASE setting; the source example leaves it blank. A PDF email-code flow is also served by that API.",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep the Laravel service as an unverified dependency; obtain its host and a Cloud-compatible authentication contract before reconnecting it."
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "Laravel API endpoints are called by the source UI, including an SSE stream that places the legacy token in its query string.",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Do not retire the external API; replace URL-carried credentials with an authenticated header-based stream before reconnecting it."
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth callback routes are present in the checkout.",
+      "outcome": "preserve",
+      "status": "not_detected",
+      "next_action": "No callback change is required unless the external Laravel service reveals one."
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhook handlers are present in the checkout.",
+      "outcome": "preserve",
+      "status": "not_detected",
+      "next_action": "No webhook change is required unless the external Laravel service reveals one."
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled jobs or cron definitions are present in the checkout.",
+      "outcome": "preserve",
+      "status": "not_detected",
+      "next_action": "No schedule change is required unless the external Laravel service reveals one."
+    },
+    {
+      "capability": "secrets",
+      "source": "No private credential values are in the checkout; VITE_API_BASE is public configuration, not a secret.",
+      "outcome": "preserve",
+      "status": "not_detected",
+      "next_action": "Do not request secrets until the external API's authentication requirements are known."
+    },
+    {
+      "capability": "ai_payments_email",
+      "source": "No AI or payment integrations are present; legacy PDF email-code delivery is delegated to the external Laravel API.",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep the email flow pending with the Laravel service; no AI or payment migration is needed."
+    },
+    {
+      "capability": "cutover",
+      "source": "The checkout contains no configured Laravel API host, data export, or user export.",
+      "outcome": "defer",
+      "status": "pending",
+      "next_action": "Do not cut over or disable the source backend until its data, auth contract, and dependent callers are verified."
+    },
+    {
+      "capability": "verification",
+      "source": "No live Laravel endpoint or source records are available in the checkout.",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Verify Cloud login, row isolation, event creation/read/update, and disclose unverified legacy integrations."
+    }
+  ]
+}
